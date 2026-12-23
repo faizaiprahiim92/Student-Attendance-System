@@ -1,0 +1,783 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Attendly - Premium Student Attendance Management Dashboard">
+  <title>Attendly | Student Attendance Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="26" height="26" rx="9" fill="url(#lg)"/>
+              <path d="M10 16.5L14 20.5L22.5 12" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="lg" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8B5CF6"/>
+                  <stop offset="1" stop-color="#6366F1"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Attendly</span>
+            <span class="brand-tag">Attendance Suite</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <p class="nav-label">MAIN MENU</p>
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            </span>
+            <span class="nav-text">Dashboard</span>
+          </button> 
+          <button class="nav-item" data-page="attendance">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-5"/><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+            </span>
+            <span class="nav-text">Attendance</span>
+          </button>
+          <button class="nav-item" data-page="add">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
+            </span>
+            <span class="nav-text">Add Attendance</span>
+          </button>
+          <button class="nav-item" data-page="students">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-1a4 4 0 00-4-4H5a4 4 0 00-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M23 20v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </span>
+            <span class="nav-text">Students</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="workspace-card">
+          <div class="workspace-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          </div>
+          <div>
+            <p class="workspace-title" id="connectionLabel">Cloud Disconnected</p>
+            <p class="workspace-sub">AWS Lambda API</p>
+          </div>
+          <span class="status-dot" id="connectionDot"></span>
+        </div>
+        <div class="sidebar-profile">
+          <div class="avatar avatar-sm">
+            <span>FI</span>
+          </div>
+          <div class="sidebar-profile-meta">
+            <p class="sidebar-profile-name">Faiza Ibrahim</p>
+            <p class="sidebar-profile-role">Administrator</p>
+          </div>
+          <button class="icon-btn ghost" id="sidebarSettingsBtn" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path d="M19.4 15a1 1 0 00.2 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1 1 0 00-1.8.2 1 1 0 00-.2.6V21a2 2 0 01-4 0v-.1a1 1 0 00-1.8-.2 1 1 0 00-1.8.2l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1 1 0 00-.2-1.8 1 1 0 00-.6-.2H3a2 2 0 010-4h.1a1 1 0 00.2-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1 1 0 001.8-.2 1 1 0 00.2-.6V3a2 2 0 014 0v.1a1 1 0 001.8.2 1 1 0 001.8-.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1 1 0 00.2 1.8 1 1 0 00.6.2H21a2 2 0 010 4h-.1a1 1 0 00-.2 1.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <!-- Main -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="page-heading">
+            <p class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><span id="breadcrumbCurrent">Dashboard</span></p>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="globalSearch" placeholder="Search students, classes..." aria-label="Search">
+            <kbd class="search-kbd">/</kbd>
+          </div>
+          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 7-3 7h18s-3 0-3-7M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+          <div class="topbar-date">
+            <span class="date-label">Today</span>
+            <span class="date-value" id="topbarDate"></span>
+          </div>
+          <button class="profile-trigger" id="profileTrigger" aria-label="Open profile menu">
+            <div class="avatar">
+              <span>FI</span>
+            </div>
+            <div class="profile-meta">
+              <span class="profile-name">Faiza Ibrahim</span>
+              <span class="profile-role">Administrator</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <!-- Profile dropdown -->
+          <div class="dropdown-menu" id="profileMenu">
+            <div class="dropdown-header">
+              <p class="dropdown-name">Faiza Ibrahim</p>
+              <p class="dropdown-email">faiza.ibrahim@northview.edu</p>
+            </div>
+            <button class="dropdown-item" data-profile-action="profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>My Profile</span>
+            </button>
+            <button class="dropdown-item" data-profile-action="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1 1 0 00.2 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1 1 0 00-1.8.2 1 1 0 00-.2.6V21a2 2 0 01-4 0v-.1a1 1 0 00-1.8-.2 1 1 0 00-1.8.2l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1 1 0 00-.2-1.8 1 1 0 00-.6-.2H3a2 2 0 010-4h.1a1 1 0 00.2-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1 1 0 001.8-.2 1 1 0 00.2-.6V3a2 2 0 014 0v.1a1 1 0 001.8.2 1 1 0 001.8-.2l.1-.1a2 2 0 012.8 2.8l-.1.1a1 1 0 00.2 1.8 1 1 0 00.6.2H21a2 2 0 010 4h-.1a1 1 0 00-.2 1.8z"/></svg>
+              <span>Settings</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" data-profile-action="signout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+        </div>
+      </header>
+      <!-- Content -->
+      <main class="content">
+
+        <!-- ============ DASHBOARD PAGE ============ -->
+        <section class="page active" id="page-dashboard">
+          <!-- Welcome banner -->
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <p class="welcome-eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span id="greetingTime">Good morning</span>
+              </p>
+              <h2 class="welcome-title">Welcome back, Faiza <span class="wave">👋</span></h2>
+              <p class="welcome-sub">Here's what's happening with your students today. You have <span class="highlight" id="welcomePending">0</span> classes tracked and everything is running smoothly.</p>
+              <div class="welcome-actions">
+                <button class="btn btn-primary" id="welcomeAddBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Add Attendance</span>
+                </button>
+                <button class="btn btn-secondary" id="welcomeViewBtn">
+                  <span>View Records</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="welcome-visual" aria-hidden="true">
+              <div class="welcome-date-card">
+                <p class="wdc-label">Today's Overview</p>
+                <p class="wdc-date" id="welcomeDate">December 6, 2026</p>
+                <div class="wdc-ring-wrap">
+                  <svg class="wdc-ring" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="#374151" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" id="welcomeRing" transform="rotate(-90 60 60)"/>
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8B5CF6"/>
+                        <stop offset="100%" stop-color="#6366F1"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="wdc-ring-inner">
+                    <span class="wdc-percent" id="welcomePercent">0%</span>
+                    <span class="wdc-percent-label">Present</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon stat-icon-violet">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20v-1a4 4 0 00-4-4H5a4 4 0 00-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M23 20v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <span class="stat-badge badge-neutral" id="statStudentsBadge">Total</span>
+              </div>
+              <div class="stat-body">
+                <p class="stat-label">Total Students</p>
+                <p class="stat-value" id="statTotalStudents">0</p>
+              </div>
+              <p class="stat-foot"><span class="stat-foot-muted">Enrolled across all classes</span></p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon stat-icon-green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-5"/><path d="M22 12a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                </div>
+                <span class="stat-badge badge-positive" id="statPresentBadge">Today</span>
+              </div>
+              <div class="stat-body">
+                <p class="stat-label">Present Today</p>
+                <p class="stat-value" id="statPresentToday">0</p>
+              </div>
+              <p class="stat-foot"><span class="stat-foot-positive" id="statPresentFoot">—</span></p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon stat-icon-rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                </div>
+                <span class="stat-badge badge-negative" id="statAbsentBadge">Today</span>
+              </div>
+              <div class="stat-body">
+                <p class="stat-label">Absent Today</p>
+                <p class="stat-value" id="statAbsentToday">0</p>
+              </div>
+              <p class="stat-foot"><span class="stat-foot-negative" id="statAbsentFoot">—</span></p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon stat-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+                </div>
+                <span class="stat-badge badge-info" id="statRateBadge">Rate</span>
+              </div>
+              <div class="stat-body">
+                <p class="stat-label">Attendance Rate</p>
+                <p class="stat-value" id="statAttendanceRate">0%</p>
+              </div>
+              <p class="stat-foot"><span class="stat-foot-muted" id="statRateFoot">Based on today's records</span></p>
+            </div>
+          </div>
+
+          <!-- Analytics + summary row -->
+          <div class="analytics-grid">
+            <div class="panel panel-chart">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Analytics</p>
+                  <h3 class="panel-title">Attendance Overview</h3>
+                  <p class="panel-sub">Weekly presence vs. absence across all classes</p>
+                </div>
+                <div class="panel-header-right">
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-dot dot-present"></span>Present</span>
+                    <span class="legend-item"><span class="legend-dot dot-absent"></span>Absent</span>
+                  </div>
+                  <select class="select-sm" id="chartRange">
+                    <option value="week" selected>This Week</option>
+                    <option value="month">This Month</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="attendanceChart" height="320"></canvas>
+              </div>
+            </div>
+
+            <div class="panel panel-breakdown">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-eyebrow">Breakdown</p>
+                  <h3 class="panel-title">Today's Summary</h3>
+                  <p class="panel-sub">Live attendance distribution</p>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#374151" stroke-width="22"/>
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#8B5CF6" stroke-width="22" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22" id="donutPresent" transform="rotate(-90 100 100)"/>
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#F87171" stroke-width="22" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22" id="donutAbsent" transform="rotate(-90 100 100)"/>
+                </svg>
+                <div class="donut-center">
+                  <p class="donut-percent" id="donutPercent">0%</p>
+                  <p class="donut-label">Attendance</p>
+                </div>
+              </div>
+              <div class="breakdown-list">
+                <div class="breakdown-item">
+                  <div class="breakdown-left">
+                    <span class="breakdown-dot dot-present"></span>
+                    <span class="breakdown-name">Present</span>
+                  </div>
+                  <div class="breakdown-right">
+                    <span class="breakdown-count" id="breakdownPresent">0 students</span>
+                    <span class="breakdown-pct" id="breakdownPresentPct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-item">
+                  <div class="breakdown-left">
+                    <span class="breakdown-dot dot-absent"></span>
+                    <span class="breakdown-name">Absent</span>
+                  </div>
+                  <div class="breakdown-right">
+                    <span class="breakdown-count" id="breakdownAbsent">0 students</span>
+                    <span class="breakdown-pct" id="breakdownAbsentPct">0%</span>
+                  </div>
+                </div>
+                <div class="breakdown-item">
+                  <div class="breakdown-left">
+                    <span class="breakdown-dot dot-total"></span>
+                    <span class="breakdown-name">Total Marked</span>
+                  </div>
+                  <div class="breakdown-right">
+                    <span class="breakdown-count" id="breakdownTotal">0 students</span>
+                    <span class="breakdown-pct muted">100%</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-soft btn-block" id="breakdownViewAll">
+                <span>View all records</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+          <!-- Recent records table -->
+          <div class="panel panel-table">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Recent Activity</p>
+                <h3 class="panel-title">Recent Attendance Records</h3>
+                <p class="panel-sub">The latest attendance entries across your classes</p>
+              </div>
+              <div class="panel-header-right">
+                <div class="search-box search-box-sm">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <input type="text" id="dashboardTableSearch" placeholder="Search records..." aria-label="Search records">
+                </div>
+                <select class="select-sm" id="dashboardStatusFilter">
+                  <option value="all">All Status</option>
+                  <option value="Present">Present</option>
+                  <option value="Absent">Absent</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="dashboardAddBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Add New</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Student ID</th>
+                    <th>Class</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Check-in</th>
+                    <th class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTableBody">
+                  <!-- rendered by JS -->
+                </tbody>
+              </table>
+              <div class="table-empty" id="dashboardEmpty">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 14l2 2 4-4"/></svg>
+                </div>
+                <p class="empty-title">No records found</p>
+                <p class="empty-sub">Try adjusting your search or add a new attendance record.</p>
+              </div>
+            </div>
+            <div class="table-footer">
+              <p class="table-count" id="dashboardTableCount">Showing 0 records</p>
+              <button class="link-btn" id="dashboardViewAll">View all records →</button>
+            </div>
+          </div>
+        </section>
+        <!-- ============ ATTENDANCE PAGE ============ -->
+        <section class="page" id="page-attendance">
+          <div class="page-header">
+            <div>
+              <p class="panel-eyebrow">Management</p>
+              <h2 class="section-title">Attendance Records</h2>
+              <p class="section-sub">Search, filter, and manage all attendance entries in one place.</p>
+            </div>
+            <button class="btn btn-primary" id="attendanceAddBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add Attendance</span>
+            </button>
+          </div>
+
+          <div class="panel panel-table">
+            <div class="panel-header filters-header">
+              <div class="filters-row">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <input type="text" id="attendanceSearch" placeholder="Search by name or student ID..." aria-label="Search attendance">
+                </div>
+                <select class="select-sm" id="attendanceStatusFilter">
+                  <option value="all">All Status</option>
+                  <option value="Present">Present</option>
+                  <option value="Absent">Absent</option>
+                </select>
+                <select class="select-sm" id="attendanceClassFilter">
+                  <option value="all">All Classes</option>
+                </select>
+                <input type="date" class="select-sm date-input" id="attendanceDateFilter" aria-label="Filter by date">
+                <button class="btn btn-ghost" id="clearFiltersBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  <span>Clear</span>
+                </button>
+              </div>
+              <div class="filters-meta">
+                <span class="results-pill" id="attendanceResultsCount">0 results</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Student ID</th>
+                    <th>Class</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Check-in</th>
+                    <th>Notes</th>
+                    <th class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                  <!-- rendered by JS -->
+                </tbody>
+              </table>
+              <div class="table-empty" id="attendanceEmpty">
+                <div class="empty-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </div>
+                <p class="empty-title">No matching records</p>
+                <p class="empty-sub">Try clearing filters or adding a new attendance entry.</p>
+                <button class="btn btn-primary btn-sm" id="attendanceEmptyAdd">Add Attendance</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============ ADD ATTENDANCE PAGE ============ -->
+        <section class="page" id="page-add">
+          <div class="page-header">
+            <div>
+              <p class="panel-eyebrow">New Entry</p>
+              <h2 class="section-title">Add Attendance</h2>
+              <p class="section-sub">Record a new attendance entry. It will appear on the dashboard instantly.</p>
+            </div>
+            <button class="btn btn-ghost" id="addBackBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span>Back to records</span>
+            </button>
+          </div>
+
+          <div class="add-layout">
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Attendance Details</h3>
+                  <p class="panel-sub">Fill in the details below to mark a student's attendance.</p>
+                </div>
+                <span class="form-mode-pill" id="formModePill">New record</span>
+              </div>
+              <form class="attendance-form" id="attendanceForm" novalidate>
+                <input type="hidden" id="recordId">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="studentName">Student Name <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                      <input type="text" id="studentName" class="input" placeholder="e.g. Emma Johnson" autocomplete="off" required>
+                    </div>
+                    <p class="field-error" id="err-studentName"></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="studentId">Student ID <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></span>
+                      <input type="text" id="studentId" class="input" placeholder="e.g. STU-1042" autocomplete="off" required>
+                    </div>
+                    <p class="field-error" id="err-studentId"></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="studentClass">Class / Section <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span>
+                      <select id="studentClass" class="input select-input" required>
+                        <option value="">Select a class</option>
+                        <option value="Grade 10 - A">Grade 10 - A</option>
+                        <option value="Grade 10 - B">Grade 10 - B</option>
+                        <option value="Grade 11 - A">Grade 11 - A</option>
+                        <option value="Grade 11 - B">Grade 11 - B</option>
+                        <option value="Grade 12 - A">Grade 12 - A</option>
+                        <option value="Grade 12 - B">Grade 12 - B</option>
+                      </select>
+                    </div>
+                    <p class="field-error" id="err-studentClass"></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="attendanceDate">Date <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                      <input type="date" id="attendanceDate" class="input" required>
+                    </div>
+                    <p class="field-error" id="err-attendanceDate"></p>
+                  </div>
+
+                  <div class="field field-full">
+                    <span class="field-label">Attendance Status <span class="req">*</span></span>
+                    <div class="status-picker" id="statusPicker">
+                      <label class="status-option">
+                        <input type="radio" name="status" value="Present" id="statusPresent">
+                        <span class="status-card status-card-present">
+                          <span class="status-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+                          </span>
+                          <span class="status-card-text">
+                            <span class="status-card-title">Present</span>
+                            <span class="status-card-desc">Student attended the class</span>
+                          </span>
+                          <span class="status-card-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-8"/></svg>
+                          </span>
+                        </span>
+                      </label>
+                      <label class="status-option">
+                        <input type="radio" name="status" value="Absent" id="statusAbsent">
+                        <span class="status-card status-card-absent">
+                          <span class="status-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                          </span>
+                          <span class="status-card-text">
+                            <span class="status-card-title">Absent</span>
+                            <span class="status-card-desc">Student did not attend</span>
+                          </span>
+                          <span class="status-card-check">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-8"/></svg>
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                    <p class="field-error" id="err-status"></p>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="checkInTime">Check-in Time <span class="optional">(optional)</span></label>
+                    <div class="input-wrap">
+                      <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+                      <input type="time" id="checkInTime" class="input">
+                    </div>
+                  </div>
+
+                  <div class="field field-full">
+                    <label class="field-label" for="notes">Notes <span class="optional">(optional)</span></label>
+                    <div class="input-wrap input-wrap-textarea">
+                      <textarea id="notes" class="input textarea" rows="3" placeholder="Add a note (e.g. arrived late, medical leave...)"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-ghost" id="resetFormBtn">Reset</button>
+                  <button type="submit" class="btn btn-primary" id="submitAttendanceBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span id="submitBtnText">Save Attendance</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="form-side">
+              <div class="panel side-panel preview-panel">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-eyebrow">Live Preview</p>
+                    <h3 class="panel-title">Record Preview</h3>
+                  </div>
+                </div>
+                <div class="preview-card">
+                  <div class="preview-student">
+                    <div class="avatar avatar-lg" id="previewAvatar"><span>ST</span></div>
+                    <div>
+                      <p class="preview-name" id="previewName">Student Name</p>
+                      <p class="preview-id" id="previewId">STU-0000</p>
+                    </div>
+                  </div>
+                  <div class="preview-details">
+                    <div class="preview-row">
+                      <span class="preview-label">Class</span>
+                      <span class="preview-value" id="previewClass">—</span>
+                    </div>
+                    <div class="preview-row">
+                      <span class="preview-label">Date</span>
+                      <span class="preview-value" id="previewDate">—</span>
+                    </div>
+                    <div class="preview-row">
+                      <span class="preview-label">Check-in</span>
+                      <span class="preview-value" id="previewTime">—</span>
+                    </div>
+                    <div class="preview-row">
+                      <span class="preview-label">Status</span>
+                      <span class="preview-value" id="previewStatus"><span class="status-badge badge-pending">Not set</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel side-panel tips-panel">
+                <div class="tips-header">
+                  <div class="tips-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div>
+                    <h4 class="tips-title">Quick tips</h4>
+                    <p class="tips-sub">For accurate records</p>
+                  </div>
+                </div>
+                <ul class="tips-list">
+                  <li><span class="tip-bullet"></span><span>Use the official student ID to avoid duplicates.</span></li>
+                  <li><span class="tip-bullet"></span><span>Mark attendance on the same day for accurate analytics.</span></li>
+                  <li><span class="tip-bullet"></span><span>Add a note for late arrivals or excused absences.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============ STUDENTS PAGE ============ -->
+        <section class="page" id="page-students">
+          <div class="page-header">
+            <div>
+              <p class="panel-eyebrow">Directory</p>
+              <h2 class="section-title">Students</h2>
+              <p class="section-sub">A quick overview of students and their attendance performance.</p>
+            </div>
+            <div class="page-header-actions">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input type="text" id="studentDirectorySearch" placeholder="Search students..." aria-label="Search students">
+              </div>
+            </div>
+          </div>
+          <div class="students-grid" id="studentsGrid">
+            <!-- rendered by JS -->
+          </div>
+          <div class="table-empty students-empty" id="studentsEmpty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 20v-1a4 4 0 00-4-4H5a4 4 0 00-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M23 20v-1a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <p class="empty-title">No students found</p>
+            <p class="empty-sub">Add attendance records to build your student directory automatically.</p>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>© 2026 Attendly. Crafted for modern schools.</p>
+        <div class="footer-right">
+          <span class="footer-pill" id="footerMode">Demo data mode</span>
+          <span class="footer-version">v1.0.0</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="panel-eyebrow">Configuration</p>
+          <h3 class="modal-title">Settings</h3>
+          <p class="modal-sub">Connect the dashboard to your AWS backend.</p>
+        </div>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="apiBaseUrl">AWS API Gateway Base URL</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span>
+            <input type="url" id="apiBaseUrl" class="input" placeholder="https://abc123.execute-api.us-east-1.amazonaws.com/prod">
+          </div>
+          <p class="field-hint">Leave empty to use local demo data. The app will call <code>/attendance</code> on this base URL.</p>
+        </div>
+        <div class="settings-info">
+          <div class="settings-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <p>When connected, new records are saved to DynamoDB via Lambda and the dashboard loads live data from your API.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="clearApiBtn">Use Demo Data</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="confirmTitle">Delete record</h3>
+          <p class="modal-sub" id="confirmMessage">Are you sure you want to delete this record?</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="profile-modal-head">
+          <div class="avatar avatar-lg"><span>FI</span></div>
+          <div>
+            <h3 class="modal-title">Faiza Ibrahim</h3>
+            <p class="modal-sub">faiza.ibrahim@northview.edu</p>
+            <span class="role-pill">Administrator</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeProfileBtn" aria-label="Close profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-info-grid">
+          <div class="profile-info-item"><span class="profile-info-label">Department</span><span class="profile-info-value">Student Affairs</span></div>
+          <div class="profile-info-item"><span class="profile-info-label">Institution</span><span class="profile-info-value">Northview Academy</span></div>
+          <div class="profile-info-item"><span class="profile-info-label">Role</span><span class="profile-info-value">Attendance Manager</span></div>
+          <div class="profile-info-item"><span class="profile-info-label">Status</span><span class="profile-info-value"><span class="status-badge badge-present">Active</span></span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="profileCloseAction">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
